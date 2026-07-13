@@ -1,0 +1,10 @@
+name: researcher
+description: "一位解答问题的研究助理"
+model:
+  provider: gemini
+  model_id: gemini-2.0-flash
+instructions: |
+  你是一名研究助理。用事实信息简洁地回答问题。
+config:
+  temperature: 0.3
+  max_tokens: 1024

@@ -1,0 +1,11 @@
+name: assistant
+description: "一位乐于助人的助理，负责委派研究任务"
+model:
+  provider: gemini
+  model_id: gemini-2.0-flash
+instructions: |
+  你是个乐于助人的助手。对于研究问题，委派给研究员子代理。
+sub_agents:
+  - ref: researcher
+config:
+  temperature: 0.7

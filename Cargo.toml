@@ -1,0 +1,79 @@
+[workspace]
+resolver = "2"
+members = [
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85.0"
+license = "Apache-2.0"
+authors = ["jason <jason@icloud.comx>"]
+homepage = "https://www.jason.ai.comx"
+repository = "https://github.com/zhengwenyi2026/zh-adk-playground"
+
+[workspace.dependencies]
+# External dependencies
+tokio = { version = "1.40", features = ["full"] }
+tokio-stream = "0.1"
+async-trait = "0.1"
+futures = "0.3"
+async-stream = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+anyhow = "1.0"
+uuid = { version = "1.10", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1.10"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+sha2 = "0.10"
+hex = "0.4"
+flate2 = "1.0"
+tar = "0.4"
+
+# ADK crates — published on crates.io
+adk-core = "1.0.0"
+adk-agent = "1.0.0"
+adk-model = "1.0.0"
+adk-tool = "1.0.0"
+adk-runner = "1.0.0"
+adk-server = "1.0.0"
+adk-session = "1.0.0"
+adk-artifact = "1.0.0"
+adk-memory = "1.0.0"
+adk-cli = "1.0.0"
+adk-realtime = "1.0.0"
+adk-graph = "1.0.0"
+adk-browser = "1.0.0"
+adk-eval = "1.0.0"
+adk-ui = "1.0.0"
+adk-telemetry = "1.0.0"
+adk-guardrail = "1.0.0"
+adk-auth = "1.0.0"
+adk-plugin = "1.0.0"
+adk-skill = "1.0.0"
+adk-gemini = "1.0.0"
+adk-code = "1.0.0"
+adk-sandbox = "1.0.0"
+adk-rag = "1.0.0"
+adk-audio = "1.0.0"
+adk-deploy = "1.0.0"
+adk-rust = { version = "1.0.0", default-features = false, features = ["standard"] }
+
+[profile.dev]
+debug = 1
+split-debuginfo = "packed"
+incremental = true
+opt-level = 0
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+strip = true
+opt-level = 3
+lto = true

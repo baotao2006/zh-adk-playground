@@ -1,0 +1,13 @@
+# Build artifacts
+**/target/
+target/
+
+# Dependencies
+**/node_modules/
+
+# Build output (frontend dist is checked in for deployment)
+!playground/frontend/dist/
+
+# Environment
+.env
+.DS_Store
